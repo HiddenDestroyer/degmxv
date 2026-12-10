@@ -1,0 +1,134 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Research Agent</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Stock Research Agent <span class="pill paper">PAPER TRADING ONLY</span></div>
+  <div id="statusline" class="statusline">loading…</div>
+</header>
+<div id="demo-banner" class="banner hidden">DEMO MODE — all market data on this dashboard is SIMULATED. Nothing here reflects real prices.</div>
+<nav class="tabs" id="tabs">
+  <button data-tab="overview" class="active">Overview</button>
+  <button data-tab="market">Market</button>
+  <button data-tab="scanner">Scanner</button>
+  <button data-tab="recs">Recommendations</button>
+  <button data-tab="portfolio">Portfolio</button>
+  <button data-tab="journal">Journal</button>
+  <button data-tab="backtest">Backtesting</button>
+  <button data-tab="reports">Reports</button>
+  <button data-tab="system">System</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+<main>
+  <section id="tab-overview" class="tab active">
+    <div class="cards" id="ov-cards"></div>
+    <div class="row">
+      <div class="panel grow"><h3>Equity curve <small>(paper portfolio snapshots)</small></h3><div id="ov-curve" class="chart"></div></div>
+      <div class="panel"><h3>Actions</h3>
+        <div class="actions">
+          <button data-job="scan">Run scan now</button>
+          <button data-job="morning_research">Morning research</button>
+          <button data-job="final_review">Final review</button>
+          <button data-job="daily_report">Daily report</button>
+        </div>
+        <p class="muted small">Scans place PAPER trades only when the market is open, data is FRESH and the risk manager approves.</p>
+        <div id="ov-last-scan" class="small"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-market" class="tab">
+    <div class="row"><div class="panel grow"><h3>Indices</h3><div id="mk-indices"></div></div>
+    <div class="panel grow"><h3>Market regime</h3><div id="mk-regime"></div></div></div>
+    <div class="panel"><h3>Sector indices</h3><div id="mk-sectors"></div></div>
+    <div class="panel"><h3>Data providers</h3><div id="mk-providers"></div></div>
+    <div class="panel"><h3>Latest headlines <small>(RSS, context only — not used by trade rules)</small></h3><div id="mk-news"></div></div>
+  </section>
+
+  <section id="tab-scanner" class="tab">
+    <div class="panel"><h3>Stock scanner <small id="sc-meta"></small></h3>
+      <div class="filters"><input id="sc-filter" placeholder="filter symbol…"> <select id="sc-label"><option value="">all signals</option></select></div>
+      <div id="sc-table"></div></div>
+  </section>
+
+  <section id="tab-recs" class="tab"><div id="recs"></div></section>
+
+  <section id="tab-portfolio" class="tab">
+    <div class="cards" id="pf-cards"></div>
+    <div class="panel"><h3>Open paper positions</h3><div id="pf-positions"></div></div>
+    <div class="row"><div class="panel grow"><h3>Performance</h3><div id="pf-stats"></div></div>
+    <div class="panel grow"><h3>Equity curve</h3><div id="pf-curve" class="chart"></div></div></div>
+    <div class="panel"><h3>Edge check (after costs)</h3><div id="pf-edge" class="small"></div></div>
+  </section>
+
+  <section id="tab-journal" class="tab">
+    <div class="panel"><h3>Closed paper trades</h3><div id="jr-trades"></div></div>
+    <div class="panel"><h3>Rejected paper trades</h3><div id="jr-rejected"></div></div>
+    <div class="panel"><h3>Paper orders (fills, fees)</h3><div id="jr-orders"></div></div>
+  </section>
+
+  <section id="tab-backtest" class="tab">
+    <div class="panel"><h3>Run a backtest</h3>
+      <form id="bt-form" class="form-inline">
+        <label>Strategy <select name="strategy" id="bt-strategy"></select></label>
+        <label>Start <input type="date" name="start" required></label>
+        <label>End <input type="date" name="end" required></label>
+        <label>Fill model <select name="fill_model"><option value="ohlc_path">OHLC path (default)</option><option value="stop_first">Stop first (most pessimistic)</option></select></label>
+        <label class="grow">Symbols (blank = watchlist) <input name="symbols" placeholder="RELIANCE, TCS"></label>
+        <button type="submit">Run</button>
+      </form>
+      <p class="muted small">Uses the same strategy, scoring, risk and cost code as live paper trading, on completed daily candles. Results are hypothetical.</p>
+    </div>
+    <div class="panel"><h3>Result</h3><div id="bt-result" class="muted">No run selected.</div><div id="bt-curve" class="chart"></div></div>
+    <div class="panel"><h3>Previous runs</h3><div id="bt-runs"></div></div>
+  </section>
+
+  <section id="tab-reports" class="tab">
+    <div class="row"><div class="panel"><h3>Reports</h3><div id="rp-list"></div></div>
+    <div class="panel grow"><h3 id="rp-title">Select a report</h3><pre id="rp-body" class="report"></pre></div></div>
+  </section>
+
+  <section id="tab-system" class="tab">
+    <div class="cards" id="sy-cards"></div>
+    <div class="row"><div class="panel grow"><h3>Scheduled jobs</h3><div id="sy-jobs"></div></div>
+    <div class="panel grow"><h3>Recent job runs</h3><div id="sy-runs"></div></div></div>
+    <div class="row"><div class="panel grow"><h3>Events</h3><div id="sy-events"></div></div>
+    <div class="panel grow"><h3>Notifications</h3><div id="sy-notes"></div>
+      <div class="actions"><button id="sy-test-tg">Send test notification</button><button id="sy-check-auth">Re-check broker auth</button><button data-job="backup">Back up database</button></div></div></div>
+  </section>
+
+  <section id="tab-settings" class="tab">
+    <form id="st-form">
+      <div class="row">
+        <div class="panel grow"><h3>Risk limits</h3><div id="st-risk" class="grid2"></div></div>
+        <div class="panel grow"><h3>Strategy & monitoring</h3><div id="st-strategy" class="grid2"></div></div>
+      </div>
+      <div class="row">
+        <div class="panel grow"><h3>Watchlist <small>(comma or newline separated NSE symbols)</small></h3><textarea id="st-watchlist" rows="6"></textarea>
+          <div id="st-next" class="small muted"></div></div>
+        <div class="panel grow"><h3>Estimated transaction costs <small>(verify with your broker)</small></h3><div id="st-fees" class="grid2"></div></div>
+        <div class="panel grow"><h3>Protections <small>(cost filters; they only block entries, set 0 to switch one off)</small></h3><div id="st-prot" class="grid2"></div></div>
+      </div>
+      <div class="row">
+        <div class="panel grow"><h3>Telegram alerts</h3><div id="st-alerts" class="grid2"></div><div id="st-env" class="small muted"></div></div>
+        <div class="panel grow"><h3>Paper capital</h3>
+          <p class="small">Starting capital: <b id="st-capital"></b>. Resetting archives the current paper account and starts a new one (requires no open positions).</p>
+          <label>New starting capital (Rs) <input type="number" id="st-newcap" min="100" step="100" value="5000"></label>
+          <button type="button" id="st-reset">Reset paper account</button></div>
+      </div>
+      <div class="savebar"><button type="submit">Save settings</button> <span id="st-msg"></span></div>
+    </form>
+    <div class="panel"><h3>Signal definitions</h3><div id="st-defs"></div></div>
+  </section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-body"><button class="close" id="modal-close">×</button><div id="modal-content"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

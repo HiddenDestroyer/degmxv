@@ -1,0 +1,205 @@
+{
+ "note": "Company names and broad sectors for the default universe. Edit freely; used for display and news matching.",
+ "companies": {
+  "ADANIENT": {
+   "name": "Adani Enterprises",
+   "sector": "Metals & Mining"
+  },
+  "ADANIPORTS": {
+   "name": "Adani Ports and SEZ",
+   "sector": "Services"
+  },
+  "APOLLOHOSP": {
+   "name": "Apollo Hospitals",
+   "sector": "Healthcare"
+  },
+  "ASIANPAINT": {
+   "name": "Asian Paints",
+   "sector": "Consumer Durables"
+  },
+  "AXISBANK": {
+   "name": "Axis Bank",
+   "sector": "Financial Services"
+  },
+  "BAJAJ-AUTO": {
+   "name": "Bajaj Auto",
+   "sector": "Automobile"
+  },
+  "BAJFINANCE": {
+   "name": "Bajaj Finance",
+   "sector": "Financial Services"
+  },
+  "BAJAJFINSV": {
+   "name": "Bajaj Finserv",
+   "sector": "Financial Services"
+  },
+  "BEL": {
+   "name": "Bharat Electronics",
+   "sector": "Capital Goods"
+  },
+  "BHARTIARTL": {
+   "name": "Bharti Airtel",
+   "sector": "Telecommunication"
+  },
+  "CIPLA": {
+   "name": "Cipla",
+   "sector": "Healthcare"
+  },
+  "COALINDIA": {
+   "name": "Coal India",
+   "sector": "Oil Gas & Fuels"
+  },
+  "DRREDDY": {
+   "name": "Dr. Reddy's Laboratories",
+   "sector": "Healthcare"
+  },
+  "EICHERMOT": {
+   "name": "Eicher Motors",
+   "sector": "Automobile"
+  },
+  "ETERNAL": {
+   "name": "Eternal (Zomato)",
+   "sector": "Consumer Services"
+  },
+  "GRASIM": {
+   "name": "Grasim Industries",
+   "sector": "Construction Materials"
+  },
+  "HCLTECH": {
+   "name": "HCL Technologies",
+   "sector": "Information Technology"
+  },
+  "HDFCBANK": {
+   "name": "HDFC Bank",
+   "sector": "Financial Services"
+  },
+  "HDFCLIFE": {
+   "name": "HDFC Life Insurance",
+   "sector": "Financial Services"
+  },
+  "HINDALCO": {
+   "name": "Hindalco Industries",
+   "sector": "Metals & Mining"
+  },
+  "HINDUNILVR": {
+   "name": "Hindustan Unilever",
+   "sector": "FMCG"
+  },
+  "ICICIBANK": {
+   "name": "ICICI Bank",
+   "sector": "Financial Services"
+  },
+  "INDIGO": {
+   "name": "InterGlobe Aviation (IndiGo)",
+   "sector": "Services"
+  },
+  "INFY": {
+   "name": "Infosys",
+   "sector": "Information Technology"
+  },
+  "ITC": {
+   "name": "ITC",
+   "sector": "FMCG"
+  },
+  "JIOFIN": {
+   "name": "Jio Financial Services",
+   "sector": "Financial Services"
+  },
+  "JSWSTEEL": {
+   "name": "JSW Steel",
+   "sector": "Metals & Mining"
+  },
+  "KOTAKBANK": {
+   "name": "Kotak Mahindra Bank",
+   "sector": "Financial Services"
+  },
+  "LT": {
+   "name": "Larsen & Toubro",
+   "sector": "Construction"
+  },
+  "M&M": {
+   "name": "Mahindra & Mahindra",
+   "sector": "Automobile"
+  },
+  "MARUTI": {
+   "name": "Maruti Suzuki",
+   "sector": "Automobile"
+  },
+  "MAXHEALTH": {
+   "name": "Max Healthcare",
+   "sector": "Healthcare"
+  },
+  "NESTLEIND": {
+   "name": "Nestle India",
+   "sector": "FMCG"
+  },
+  "NTPC": {
+   "name": "NTPC",
+   "sector": "Power"
+  },
+  "ONGC": {
+   "name": "ONGC",
+   "sector": "Oil Gas & Fuels"
+  },
+  "POWERGRID": {
+   "name": "Power Grid Corporation",
+   "sector": "Power"
+  },
+  "RELIANCE": {
+   "name": "Reliance Industries",
+   "sector": "Oil Gas & Fuels"
+  },
+  "SBILIFE": {
+   "name": "SBI Life Insurance",
+   "sector": "Financial Services"
+  },
+  "SBIN": {
+   "name": "State Bank of India",
+   "sector": "Financial Services"
+  },
+  "SHRIRAMFIN": {
+   "name": "Shriram Finance",
+   "sector": "Financial Services"
+  },
+  "SUNPHARMA": {
+   "name": "Sun Pharmaceutical",
+   "sector": "Healthcare"
+  },
+  "TATACONSUM": {
+   "name": "Tata Consumer Products",
+   "sector": "FMCG"
+  },
+  "TMPV": {
+   "name": "Tata Motors Passenger Vehicles",
+   "sector": "Automobile"
+  },
+  "TATASTEEL": {
+   "name": "Tata Steel",
+   "sector": "Metals & Mining"
+  },
+  "TCS": {
+   "name": "Tata Consultancy Services",
+   "sector": "Information Technology"
+  },
+  "TECHM": {
+   "name": "Tech Mahindra",
+   "sector": "Information Technology"
+  },
+  "TITAN": {
+   "name": "Titan Company",
+   "sector": "Consumer Durables"
+  },
+  "TRENT": {
+   "name": "Trent",
+   "sector": "Consumer Services"
+  },
+  "ULTRACEMCO": {
+   "name": "UltraTech Cement",
+   "sector": "Construction Materials"
+  },
+  "WIPRO": {
+   "name": "Wipro",
+   "sector": "Information Technology"
+  }
+ }
+}

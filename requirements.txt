@@ -1,0 +1,17 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Direct dependencies (pinned, tested on Python 3.12 / Ubuntu 26.04). Full lock: requirements.lock
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.8
+alembic==1.20.1
+APScheduler==3.11.3
+pandas==3.1.0
+numpy==2.5.4
+httpx==0.28.1
+pydantic==2.14.2
+pydantic-settings==2.16.2
+PyOTP==2.10.0
+python-dotenv==1.2.4
+defusedxml==0.7.1
+websockets==17.4
+tzdata==2026.6

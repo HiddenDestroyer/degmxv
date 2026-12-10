@@ -1,0 +1,28 @@
+# OPTIONAL system-wide unit with a dedicated unprivileged account (requires sudo):
+#   sudo useradd --system --create-home --home-dir /opt/stockagent --shell /usr/sbin/nologin stockagent
+#   sudo cp -r /path/to/trading-agent /opt/stockagent/app && sudo chown -R stockagent: /opt/stockagent
+#   sudo cp this file /etc/systemd/system/indian-stock-ai-agent.service   (remove .example, edit paths)
+#   sudo systemctl daemon-reload && sudo systemctl enable --now indian-stock-ai-agent
+[Unit]
+Description=Indian Stock AI Research & Paper-Trading Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=stockagent
+Group=stockagent
+WorkingDirectory=/opt/stockagent/app/backend
+Environment=PYTHONPATH=/opt/stockagent/app/backend
+ExecStart=/opt/stockagent/app/.venv/bin/python -m app.main
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/stockagent/app/data /opt/stockagent/app/logs
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
